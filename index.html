@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TradieFlow Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Demo navigation">
+        <div class="brand">
+          <span class="brand-mark">TF</span>
+          <div>
+            <strong>TradieFlow</strong>
+            <span>AI admin assistant</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Sections">
+          <button class="nav-item active" type="button" data-section="today">Today</button>
+          <button class="nav-item" type="button" data-section="quotes">Quotes</button>
+          <button class="nav-item" type="button" data-section="payments">Payments</button>
+          <button class="nav-item" type="button" data-section="messages">Messages</button>
+        </nav>
+
+        <div class="demo-card">
+          <span class="eyebrow">Demo mode</span>
+          <p>Static prototype with simulated AI recommendations. No API, connector, login, or customer data.</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">For small trade businesses</p>
+            <h1>Quote faster. Chase less. Keep the day moving.</h1>
+          </div>
+          <div class="top-actions">
+            <button class="ghost-button" type="button" id="resetDemo">Reset</button>
+            <button class="primary-button" type="button" id="runAssistant">Run assistant</button>
+          </div>
+        </header>
+
+        <section class="metrics" aria-label="Business summary">
+          <article>
+            <span>Open quote value</span>
+            <strong id="metricQuoteValue">$8,940</strong>
+          </article>
+          <article>
+            <span>Payments overdue</span>
+            <strong id="metricOverdue">$2,180</strong>
+          </article>
+          <article>
+            <span>Follow-ups queued</span>
+            <strong id="metricFollowups">7</strong>
+          </article>
+          <article>
+            <span>Admin time saved</span>
+            <strong id="metricTime">4.5h</strong>
+          </article>
+        </section>
+
+        <section class="main-grid">
+          <section class="panel intake-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">New request</p>
+                <h2>Customer job intake</h2>
+              </div>
+              <span class="status-pill">Unquoted</span>
+            </div>
+
+            <div class="field-stack">
+              <label>
+                Customer
+                <input id="customerName" value="Maya Chen">
+              </label>
+              <label>
+                Job type
+                <select id="jobType">
+                  <option>Hot water repair</option>
+                  <option>Ceiling fan install</option>
+                  <option>Blocked drain</option>
+                  <option>Switchboard safety check</option>
+                </select>
+              </label>
+              <label>
+                Job notes
+                <textarea id="jobNotes">No hot water since yesterday. Unit is in Hornsby, access after 4pm. Customer asked for price before booking.</textarea>
+              </label>
+              <div class="split-fields">
+                <label>
+                  Urgency
+                  <select id="urgency">
+                    <option>Today</option>
+                    <option>This week</option>
+                    <option>Flexible</option>
+                  </select>
+                </label>
+                <label>
+                  Suburb
+                  <input id="suburb" value="Hornsby">
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel assistant-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Assistant output</p>
+                <h2>Quote and next actions</h2>
+              </div>
+              <span class="status-pill ready" id="assistantState">Ready</span>
+            </div>
+
+            <div class="quote-box" id="quoteBox">
+              <div>
+                <span>Suggested quote</span>
+                <strong>$385 call-out + labour</strong>
+              </div>
+              <p>Includes diagnosis, first 60 minutes on site, and a clear repair estimate before parts are ordered.</p>
+            </div>
+
+            <div class="action-list" id="actionList" aria-live="polite"></div>
+
+            <div class="message-preview">
+              <div class="message-topline">
+                <span>Customer message draft</span>
+                <button class="text-button" type="button" id="copyDraft">Copy</button>
+              </div>
+              <p id="messageDraft">Hi Maya, thanks for the details. I can attend today after 4pm in Hornsby. The call-out and first hour is $385 incl. GST. If parts are needed, I’ll confirm the price before going ahead. Would you like me to lock in 4:30pm?</p>
+            </div>
+          </section>
+
+          <section class="panel pipeline-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Pipeline</p>
+                <h2>Admin autopilot</h2>
+              </div>
+              <span class="status-pill">Live demo</span>
+            </div>
+
+            <div class="pipeline" id="pipeline"></div>
+          </section>
+        </section>
+
+        <section class="bottom-grid">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Payments</p>
+                <h2>Collection queue</h2>
+              </div>
+            </div>
+            <div class="payment-list" id="payments"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Client pitch</p>
+                <h2>What this prototype proves</h2>
+              </div>
+            </div>
+            <ul class="proof-list">
+              <li>Captures trade job requests in plain language.</li>
+              <li>Turns intake into a quote, message, and follow-up plan.</li>
+              <li>Shows overdue invoices and payment nudges without building real integrations.</li>
+              <li>Creates a clear path to the paid build: CRM, SMS/email, accounting, payments, and scheduling.</li>
+            </ul>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
